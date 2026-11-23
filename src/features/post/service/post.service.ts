@@ -1,10 +1,6 @@
-import { API_BASE_URL } from '../../../shared/config/api.config';
+import {API_BASE_URL} from '../../../shared/config/api.config';
 
-import type {
-    PaginatedPosts,
-    PostSortField,
-    SortDirection
-} from '../types/post.types';
+import type {PaginatedPosts, PostSortField, SortDirection} from '../types/post.types';
 
 const POSTS_URL = `${API_BASE_URL}/posts`;
 
@@ -32,6 +28,19 @@ export async function getPosts({
                                    signal,
                                    ids
                                }: GetPostsParams): Promise<PaginatedPosts> {
+
+    if (ids && ids.length === 0) {
+        return {
+            first: null,
+            prev: null,
+            next: null,
+            last: null,
+            pages: 0,
+            items: 0,
+            data: []
+        };
+    }
+
     const url = new URL(POSTS_URL);
 
     url.searchParams.set('_page', String(page));
@@ -49,15 +58,15 @@ export async function getPosts({
     const where: Record<string, unknown> = {};
 
     if (ids) {
-        where.id = { in: ids };
+        where.id = {in: ids};
     }
 
     if (search?.trim()) {
         const query = search.trim();
 
         where.or = [
-            { title: { contains: query } },
-            { text: { contains: query } }
+            {title: {contains: query}},
+            {text: {contains: query}}
         ];
     }
 
@@ -65,7 +74,7 @@ export async function getPosts({
         url.searchParams.set('_where', JSON.stringify(where));
     }
 
-    const response = await fetch(url, { signal });
+    const response = await fetch(url, {signal});
 
     if (!response.ok) {
         throw new Error(`Failed to fetch posts: ${response.status}`);

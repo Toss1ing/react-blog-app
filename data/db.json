@@ -223,27 +223,23 @@
   ],
   "users": [
     {
-      "id": "1",
-      "email": "test1@gmail.com",
-      "password": "Test_23",
+      "email": "lololoshka@mail.ru",
+      "password": "$2b$12$dTaZZK0O/39i/1Yk4Z5gSuiZvOUk989aTY28XE3WR3cVdQ2KotO8G",
       "favorites": [
         "1",
         "2",
-        "6",
         "3",
-        "7",
-        "MKPzuCXgrsU"
-      ]
+        "4",
+        "5",
+        "7"
+      ],
+      "id": "vZyoaxD3icQ"
     },
     {
-      "id": "2",
-      "email": "test2@gmail.com",
-      "password": "Test_12",
-      "favorites": [
-        "1",
-        "PEZSb81J6Y8",
-        "20"
-      ]
+      "email": "kirill.borisenko05@mail.ru",
+      "password": "$2b$12$DySFBul6oHXp1S3OrYhtqOZtg9fiTolAHH0k7XGj40.iqwQR7NTcW",
+      "favorites": [],
+      "id": "VVbpetS2Xe0"
     }
   ],
   "$schema": "./node_modules/json-server/schema.json"

@@ -1,4 +1,4 @@
-import { type ReactNode, useState } from 'react';
+import {type ReactNode, useMemo, useState} from 'react';
 
 import { getSession, signIn, signOut, signUp } from '../../features/auth/service/auth.service';
 import { AuthContext } from './AuthContext';
@@ -26,8 +26,13 @@ export function AuthProvider({ children }: AuthProviderProps) {
         setUser(null);
     }
 
+    const value = useMemo(
+        () => ({ user, login, register, logout}),
+        [user]
+    )
+
     return (
-        <AuthContext.Provider value={{ user, login, register, logout }}>
+        <AuthContext.Provider value={value}>
             {children}
         </AuthContext.Provider>
     );

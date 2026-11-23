@@ -8,14 +8,14 @@ import {Header} from '../shared/components/header/Header.tsx';
 export default function App() {
     return (
         <ThemeProvider>
-            <AuthProvider>
-                <FavoritesProvider>
-                    <BrowserRouter>
+            <BrowserRouter>
+                <AuthProvider>
+                    <FavoritesProvider>
                         <Header/>
                         <AppRouter/>
-                    </BrowserRouter>
-                </FavoritesProvider>
-            </AuthProvider>
+                    </FavoritesProvider>
+                </AuthProvider>
+            </BrowserRouter>
         </ThemeProvider>
     );
 }

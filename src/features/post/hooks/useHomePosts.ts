@@ -3,12 +3,15 @@ import { useSearchParams } from 'react-router';
 
 import { usePosts } from './usePosts';
 import type { PostSortField } from '../types/post.types';
+import {useDebouncedValue} from "../../../shared/hooks/useDebouncedValue.ts";
 
 export function useHomePosts() {
     const [params, setParams] = useSearchParams();
     const sentinelRef = useRef<HTMLDivElement>(null);
 
     const search = params.get('search') ?? '';
+    const debouncedSearch = useDebouncedValue(search.trim(), 300);
+
     const sortValue = params.get('sort');
 
     const sort = sortValue === 'views' || sortValue === 'likes'
@@ -24,7 +27,7 @@ export function useHomePosts() {
         hasMore,
         loadMore,
         refresh
-    } = usePosts({ search, sort, direction });
+    } = usePosts({ search: debouncedSearch, sort, direction });
 
     useEffect(() => {
         const target = sentinelRef.current;

@@ -1,4 +1,4 @@
-import { type ReactNode, useEffect, useRef, useState } from 'react';
+import {type ReactNode, useEffect, useMemo, useRef, useState} from 'react';
 
 import { useAuth } from './AuthContext';
 import { FavoritesContext } from './FavoritesContext';
@@ -68,8 +68,13 @@ function UserFavorites({ userId, children }: UserFavoritesProps) {
         }
     }
 
+    const value = useMemo(
+        () => ({ids, toggle, isLoading, error}),
+        [ids, isLoading, error]
+    )
+
     return (
-        <FavoritesContext.Provider value={{ ids, toggle, isLoading, error }}>
+        <FavoritesContext.Provider value={value}>
             {children}
         </FavoritesContext.Provider>
     );
@@ -78,15 +83,20 @@ function UserFavorites({ userId, children }: UserFavoritesProps) {
 export function FavoritesProvider({ children }: FavoritesProviderProps) {
     const { user } = useAuth();
 
+    const value = useMemo(
+        () => ({
+            ids: [],
+            toggle: async () => {},
+            isLoading: false,
+            error: ''
+        }),
+        []
+    );
+
     if (!user) {
         return (
             <FavoritesContext.Provider
-                value={{
-                    ids: [],
-                    toggle: async () => {},
-                    isLoading: false,
-                    error: ''
-                }}
+                value={value}
             >
                 {children}
             </FavoritesContext.Provider>

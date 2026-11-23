@@ -29,7 +29,6 @@ function FavoritePosts({ids, page, reload, onRefresh}: FavoritePostsProps) {
         const controller = new AbortController();
 
         async function loadPosts() {
-            setPosts(null);
             setError('');
 
             try {

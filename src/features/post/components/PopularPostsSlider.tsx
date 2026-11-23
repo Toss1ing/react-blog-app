@@ -56,6 +56,10 @@ export function PopularPostsSlider() {
     }, [attempt]);
 
     function moveSlide(direction: number) {
+        if(posts.length <= 1) {
+            return;
+        }
+
         setIndex(previous =>
             (previous + direction + posts.length) % posts.length
         );
